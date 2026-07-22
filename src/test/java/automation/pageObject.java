@@ -28,14 +28,21 @@ public class pageObject {
 
     public pageObject() {
 
-        //System.setProperty("webdriver.chrome.driver", "drivers/chromedriver.exe");
-        browser = new ChromeDriver();                               //------------ Espera explicíta
-        browser.navigate().to(URL_INICIO);                          //------------ Abrir o browser
-        browser.manage().window().maximize();                       //------------ Maximizar tela
-        wait = new WebDriverWait(browser, Duration.ofSeconds(10));  //------------ Espera explicíta
-        actions = new Actions(browser);                             //------------ Ação de Houver
+        browser = new ChromeDriver();
+        browser.navigate().to(URL_INICIO);
+        browser.manage().window().maximize();
+        wait = new WebDriverWait(browser, Duration.ofSeconds(10));
+        actions = new Actions(browser);
         js = (JavascriptExecutor) browser;
-        browser.findElement(By.xpath("//*[@id=\"onetrust-accept-btn-handler\"]")).click();  // Aceitar Cookies
+
+        try {
+            WebElement aceitarCookies = wait.until(
+                    ExpectedConditions.elementToBeClickable(By.xpath("//*[@id=\"onetrust-accept-btn-handler\"]"))
+            );
+            aceitarCookies.click();
+        } catch (Exception e) {
+            System.out.println("Banner de cookies não apareceu, seguindo sem clicar.");
+        }
 
     }
 
@@ -52,13 +59,12 @@ public class pageObject {
         }
     }
 
-    public void cenarioTest_Um(){       // ----------Validar adição de produto no carrinho
+    public void cenarioTest_Um(String produto){       // ----------Validar adição de produto no carrinho
         System.out.println("-----------------Iniciando Adição de Produto-----------");
-        System.out.println("Pesquisando Produto: Escada Baw & Miaw Grafite para Cães e Gatos");
-        browser.findElement(By.xpath("//*[@id=\"headerSearch\"]")).sendKeys("Escada Baw & Miaw Grafite para Cães e Gatos");
+        System.out.println("Pesquisando Produto: " + produto);
+        browser.findElement(By.xpath("//*[@id=\"headerSearch\"]")).sendKeys(produto);
         browser.findElement(By.xpath("//*[@id=\"headerSearch\"]")).submit();
         browser.findElement(By.xpath("//*[@id=\"produto-href\"]/ptz-card/div/div[1]/ptz-card-button/button")).click();
-
     }
 
     public void cenarioTest_Dois(){    // ----------Fazer Login

@@ -1,3 +1,6 @@
+//------------Nessa pasta ficam os testes feitos SEM o cucumber -------------- //
+//------------Pode ser usado pra teste interno de componente ---------------- //
+
 package automation;
 
 import org.junit.jupiter.api.Test;
@@ -29,7 +32,7 @@ public class productsTest {
 
     @Test
     public void runTest01(){
-        cenariosTest.cenarioTest_Um();
+        cenariosTest.cenarioTest_Um("Escada Baw & Miaw Grafite para Cães e Gatos");
         cenariosTest.esperarTime();
         Assert.assertEquals("R$ 339,99", cenariosTest.verifyBag());
     }
